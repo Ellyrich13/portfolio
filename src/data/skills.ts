@@ -11,10 +11,18 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     title: 'Security & Networking',
-    items: ['Cisco ASA', 'FortiGate'],
+    items: ['Cisco ASA', 'FortiGate', 'VPN', 'Identity & Access Management'],
   },
   {
     title: 'Tools & Scripting',
     items: ['PowerShell', 'Python (basic)', 'TeamViewer', 'AnyDesk', 'Microsoft 365'],
+  },
+  {
+    title: 'Web Development (self-directed)',
+    items: ['React', 'TypeScript', 'Tailwind CSS', 'React Router', 'Git/GitHub'],
+  },
+  {
+    title: 'Testing & APIs',
+    items: ['Vitest', 'React Testing Library', 'REST APIs', 'Mock Service Worker'],
   },
 ]

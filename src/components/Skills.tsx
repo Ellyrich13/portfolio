@@ -1,7 +1,7 @@
-import { Server, Database, ShieldCheck, Wrench } from 'lucide-react'
+import { Server, Database, ShieldCheck, Wrench, Code2, TestTube2 } from 'lucide-react'
 import { skillCategories } from '../data/skills'
 
-const icons = [Server, Database, ShieldCheck, Wrench]
+const icons = [Server, Database, ShieldCheck, Wrench, Code2, TestTube2]
 
 function Skills() {
   return (

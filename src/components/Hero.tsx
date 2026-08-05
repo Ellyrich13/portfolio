@@ -16,9 +16,9 @@ function Hero() {
           alt="Elliot Ashietey Hammond"
           className="w-32 h-32 rounded-full object-cover object-top mb-6 border-4 border-white/20"
         />
-        <h1 className="text-5xl font-bold mb-4">Elliot Ashietey Hammond</h1>
+        <h1 className="text-5xl md:text-6xl font-bold mb-3 tracking-tight">Elliot Ashietey Hammond</h1>
         <p className="text-xl text-slate-200 mb-8">
-           IT Infrastructure & Operations Manager
+          IT Infrastructure & Operations Manager
         </p>
         <p className="text-slate-300 max-w-xl text-center mb-8">
           Six years of experience across systems administration, IT infrastructure,
