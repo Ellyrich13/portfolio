@@ -4,7 +4,9 @@ import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
+import Gallery from './components/Gallery'
 import Contact from './components/Contact'
+import Footer from './components/Footer'
 import FadeIn from './components/FadeIn'
 
 function App() {
@@ -16,7 +18,9 @@ function App() {
       <FadeIn><Skills /></FadeIn>
       <FadeIn><Projects /></FadeIn>
       <FadeIn><Experience /></FadeIn>
+      <FadeIn><Gallery /></FadeIn>
       <FadeIn><Contact /></FadeIn>
+      <Footer />
     </div>
   )
 }
