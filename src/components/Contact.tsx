@@ -1,23 +1,36 @@
 import { useState } from 'react'
+import { CheckCircle2, AlertCircle } from 'lucide-react'
+import { validateContactForm } from '../utils/validation'
 
 function Contact() {
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [message, setMessage] = useState('')
+  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setStatus('sending')
-    const form = e.currentTarget
-    const data = new FormData(form)
+  function validate(): boolean {
+    const next = validateContactForm(name, email, message)
+    setErrors(next)
+    return Object.keys(next).length === 0
+  }
 
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!validate()) return
+
+    setStatus('sending')
     try {
       const response = await fetch('https://formspree.io/f/xgogbgjb', {
         method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       })
       if (response.ok) {
         setStatus('sent')
-        form.reset()
+        setName('')
+        setEmail('')
+        setMessage('')
       } else {
         setStatus('error')
       }
@@ -28,44 +41,70 @@ function Contact() {
 
   return (
     <section id="contact" className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white transition-colors px-6 py-24">
-      <div className="max-w-xl mx-auto">
-        <h2 className="text-3xl font-bold mb-8">Contact</h2>
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            name="name"
-            placeholder="Your name"
-            required
-            className="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400"
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Your email"
-            required
-            className="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400"
-          />
-          <textarea
-            name="message"
-            placeholder="Your message"
-            required
-            rows={5}
-            className="w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400"
-          />
+      <div className="max-w-xl mx-auto text-center md:text-left">
+        <h2 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight">Contact</h2>
+        <div className="w-12 h-1 bg-teal-500 rounded-full mx-auto md:mx-0 mb-8" />
+        <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+          <div>
+            <input
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Your name"
+              aria-label="Your name"
+              className={`w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-800 border text-slate-900 dark:text-white placeholder-slate-400 ${
+                errors.name ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+              }`}
+            />
+            {errors.name && <p className="text-red-500 text-xs mt-1">{errors.name}</p>}
+          </div>
+          <div>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="Your email"
+              aria-label="Your email"
+              className={`w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-800 border text-slate-900 dark:text-white placeholder-slate-400 ${
+                errors.email ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+              }`}
+            />
+            {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
+          </div>
+          <div>
+            <textarea
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="Your message"
+              aria-label="Your message"
+              rows={5}
+              className={`w-full px-4 py-3 rounded-lg bg-white dark:bg-slate-800 border text-slate-900 dark:text-white placeholder-slate-400 ${
+                errors.message ? 'border-red-500' : 'border-slate-300 dark:border-slate-700'
+              }`}
+            />
+            {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
+          </div>
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="bg-slate-800 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition disabled:opacity-50"
+            className="bg-slate-800 dark:bg-white text-white dark:text-slate-900 px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition mx-auto md:mx-0 block disabled:opacity-50"
           >
             {status === 'sending' ? 'Sending...' : 'Send Message'}
           </button>
           {status === 'sent' && (
-            <p className="text-green-600 dark:text-green-400">Message sent — thank you!</p>
+            <p className="flex items-center justify-center md:justify-start gap-2 text-green-600 dark:text-green-400">
+              <CheckCircle2 size={16} /> Message sent — thank you!
+            </p>
           )}
           {status === 'error' && (
-            <p className="text-red-600 dark:text-red-400">Something went wrong. Please try again.</p>
+            <p className="flex items-center justify-center md:justify-start gap-2 text-red-600 dark:text-red-400">
+              <AlertCircle size={16} /> Something went wrong. Please try again.
+            </p>
           )}
         </form>
+        <p className="text-slate-500 dark:text-slate-400 text-sm mt-6">
+          Professional references available on request.
+        </p>
       </div>
     </section>
   )
