@@ -6,7 +6,7 @@ Personal portfolio site for Elliot Ashietey Hammond, an IT Infrastructure & Oper
 
 ## Overview
 
-Built to give recruiters and hiring managers a single place to see professional experience, technical skills, and project work — including three live web applications built from scratch as part of an ongoing self-directed learning track in frontend development.
+Built to give recruiters and hiring managers a single place to see professional experience, technical skills, and project work — including live integration with the GitHub API and three deployed web applications built as part of an ongoing self-directed learning track in frontend development.
 
 ## Features
 
@@ -14,48 +14,51 @@ Built to give recruiters and hiring managers a single place to see professional 
 - Light/dark mode toggle with persistent theming across all sections
 - Scroll-triggered fade-in animations
 - Career highlights image slideshow
-- Contact form with live email delivery via Formspree
+- **Live GitHub API integration** — real-time star counts and last-updated timestamps pulled directly from `api.github.com` for each live project card (genuinely unmocked data fetching)
+- **Contact form** — client-side validated (name, valid email, minimum message length) before sending live via Formspree
 - Resume download
-- Projects section with live status indicators, linking out to deployed sibling projects
+- Projects section linking out to two other deployed sibling projects
+- **Automated tests** — form validation logic covered with Vitest
+- **CI pipeline** — lint, test, and build run automatically on every push via GitHub Actions
 
 ## Tech Stack
 
 - [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vitejs.dev/) — build tooling
-- [Tailwind CSS](https://tailwindcss.com/) — styling
-- [Lucide React](https://lucide.dev/) — icons
-- [Formspree](https://formspree.io/) — contact form backend
-- Deployed via [GitHub Pages](https://pages.github.com/)
+- [Vitest](https://vitest.dev/) + [React Testing Library](https://testing-library.com/react)
+- [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Lucide React](https://lucide.dev/)
+- [Formspree](https://formspree.io/)
+- [GitHub REST API](https://docs.github.com/en/rest) — live repo stats
+- Deployed via [GitHub Pages](https://pages.github.com/), CI via [GitHub Actions](https://github.com/features/actions)
 
 ## Project Structure
 src/
-├── components/ # Page sections (Hero, About, Skills, Projects, etc.)
+├── components/ # Page sections (Hero, About, Skills, Projects, Gallery, Contact, Footer, etc.)
 ├── data/ # Typed content data (projects, skills, experience, gallery)
+├── services/ # Live GitHub API integration
 ├── types/ # Shared TypeScript interfaces
+├── utils/ # Shared form validation logic
 ├── App.tsx
 └── main.tsx
-
 Content is separated from presentation — each section component reads from a corresponding file in `data/`, typed against interfaces in `types/`, rather than hardcoding content inline.
 
 ## Getting Started
 
 ```bash
-# Clone the repo
 git clone https://github.com/Ellyrich13/portfolio.git
 cd portfolio
-
-# Install dependencies
 npm install
-
-# Run the dev server
 npm run dev
 ```
 
-Open `http://localhost:5173/` to view it locally.
+## Testing
+
+```bash
+npm run test
+```
 
 ## Deployment
-
-Deployed to GitHub Pages via the `gh-pages` package:
 
 ```bash
 npm run deploy
@@ -63,8 +66,8 @@ npm run deploy
 
 ## Related Projects
 
-- [CloudSecure](https://ellyrich13.github.io/cloudsecure/) — cybersecurity SaaS landing page
-- [IT Operations Dashboard](https://ellyrich13.github.io/it-ops-dashboard/) — enterprise IT ops admin dashboard
+- [CloudSecure](https://ellyrich13.github.io/cloudsecure/) — cybersecurity SaaS landing page with a mock sign-up flow
+- [IT Operations Dashboard](https://ellyrich13.github.io/it-ops-dashboard/) — enterprise IT ops admin dashboard with mock auth and API mocking
 
 ## Contact
 
